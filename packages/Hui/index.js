@@ -6,6 +6,8 @@ import SelectTreeBody from '@packages/SelectTree/index'
 
 import Select2 from '@packages/Select/index.js'
 
+import LtsAgGrid from '@packages/LtsAgGrid/index'
+
 import locale from './locale'
 
 const prefix = 'u'
@@ -26,6 +28,9 @@ const HUI = {
 
   //
   SelectTree: SelectTreeBody,
+
+  //
+  LtsAgGrid,
 }
 // console.log('NODE_ENV', process.env.NODE_ENV)
 const install = function (Vue, opts = {}) {

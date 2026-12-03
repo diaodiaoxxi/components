@@ -1,0 +1,298 @@
+// pms 项目 color.less 中的颜色变量（本地化定义，解除对 pms 全局样式的依赖）
+@danger-5: #FF3B30;
+@N4-Black: rgba(0, 0, 0, 0.12);
+@N5-Black: rgba(0, 0, 0, 0.20);
+@N6-Black: rgba(0, 0, 0, 0.30);
+@N7-Black: rgba(0, 0, 0, 0.50);
+
+// 原 pms 中 CSS 变量定义在应用根节点 #pms 下，此处改为 :root 全局生效，
+// 保证 tooltip 等可能被挂载到 body 的浮层也能取到变量
+:root {
+  --lts-grid-error-tooltip-color: #fff;
+  --lts-grid-error-tooltip-backgroud-color: @danger-5;
+  --lts-grid-border-color: rgba(0, 0, 0, 0.06);
+
+  .lts-ag-cell-editor-tooltip,
+  .lts-ag-cell-renderer-tooltip {
+    max-width: 480px;
+
+    .v-popper__inner {
+      display: -webkit-box;
+      max-height: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 10;
+    }
+  }
+
+  .lts-ag-cell-editor-tooltip {
+    display: none;
+
+    &.lts-ag-cell-editor-tooltip-error {
+      display: block;
+    }
+  }
+
+  .lts-ag-cell-editor-tooltip-error,
+  .lts-ag-cell-renderer-tooltip-error {
+    .v-popper__inner {
+      color: var(--lts-grid-error-tooltip-color);
+      background-color: var(--lts-grid-error-tooltip-backgroud-color);
+    }
+
+    .v-popper__arrow-container {
+      .v-popper__arrow-outer,
+      .v-popper__arrow-inner {
+        border-color: var(--lts-grid-error-tooltip-backgroud-color);
+      }
+    }
+  }
+
+  // 合并单元格
+  .lts-ag-merge-cell {
+    //修复当被遮住的单元格所在的行处于编辑状态 当前行 添加类.ag-row-inline-editing z-index:1;导致跟合并单元格上样式z-index:1;
+    // 在同一个层级 导致之前被遮住的单元格不被遮住，高亮了
+    // 方案：暂时提高合并单元格(大的单元格) z-index层级
+    z-index: 2 !important; //
+    background: #fff;
+    // 避免覆盖 fill-handle 的边框颜色
+    &:not(.ag-cell-range-handle) {
+      border-bottom: var(--ag-row-border-style) var(--ag-row-border-color) var(--ag-row-border-width);
+    }
+  }
+  // 合并单元格后-单元格换行处理
+  .lts-ag-merge-cell-wrap {
+    .lts-ag-cell-value {
+      overflow-y: auto !important;
+      white-space: wrap;
+      word-wrap: break-word;
+      word-break: break-all;
+    }
+  }
+
+  // 单元格背景颜色
+  .lts-ag-background-orange {
+    background: rgba(255, 149, 0, 0.15);
+  }
+
+  // 过滤器 兼容弹窗抽屉等场景
+  .ag-popup .ag-popup-child {
+    z-index: 1000;
+  }
+}
+
+.lts-ag-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.lts-ag-grid-pagination {
+  flex-shrink: 0;
+  flex-grow: 0;
+  text-align: right;
+}
+
+.lts-ag-grid.ag-theme-alpine {
+  --ag-grid-size: 2px;
+  --ag-row-height: 37px;
+  --ag-list-item-height: 20px;
+  --ag-line-height: calc(calc(var(--ag-row-height) - var(--ag-row-border-width)) - 2px);
+  --ag-input-focus-border-color: transparent;
+  --ag-header-height: 30px;
+
+  /* --ag-header-foreground-color: white; */
+  --ag-header-background-color: @N4-Black;
+  --ag-selected-row-background-color: transparent;
+  --ag-range-selection-background-color: transparent;
+  --ag-cell-horizontal-padding: 5px;
+  --ag-row-border-color: var(--lts-grid-border-color);
+  --ag-border-color: var(--lts-grid-border-color);
+  --ag-header-column-separator-color: var(--lts-grid-border-color);
+  --ag-header-column-resize-handle-color: var(--lts-grid-border-color);
+  --ag-header-column-resize-handle-width: 1px;
+  --ag-header-column-resize-handle-height: 100%;
+  --ag-header-background-color: rgba(0, 0, 0, 0.03);
+  --lts-grid-row-highlight-border-width: 2px;
+  --lts-grid-error-border-color: rgb(255, 77, 79);
+  --lts-grid-row-highlight-border-color: #2240d4;
+  --lts-grid-cell-editable-backgroud-color: rgb(173, 216, 230);
+  --lts-cell-horizontal-padding: calc(var(--ag-cell-horizontal-padding) - 1px);
+
+  flex-grow: 1;
+  flex-shrink: 1;
+
+  .ag-filter-toolpanel-header,
+  .ag-filter-toolpanel-search,
+  .ag-status-bar,
+  .ag-header-row,
+  .ag-panel-title-bar-title,
+  .ag-multi-filter-group-title-bar,
+  .ag-header-cell {
+    font-weight: 400 !important;
+    font-size: 14px !important;
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  .ag-cell-wrapper,
+  .ag-cell-value {
+    height: 100%;
+  }
+
+  .ag-row.lts-grid-row-located {
+    &::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      pointer-events: none !important;
+      border-color: var(--lts-grid-row-highlight-border-color);
+      border-style: solid;
+      border-width: var(--lts-grid-row-highlight-border-width);
+      content: '';
+    }
+  }
+
+  .ag-center-cols-container {
+    &.lts-has-pined-left-sibling {
+      .ag-row.lts-grid-row-located {
+        &::after {
+          border-left-width: 0;
+        }
+      }
+    }
+
+    &.lts-has-pined-right-sibling {
+      .ag-row.lts-grid-row-located {
+        &::after {
+          border-right-width: 0;
+        }
+      }
+    }
+  }
+
+  .ag-pinned-left-cols-container:not(.ag-hidden) {
+    .ag-row.lts-grid-row-located {
+      &::after {
+        border-right-width: 0;
+      }
+    }
+  }
+
+  .ag-pinned-right-cols-container:not(.ag-hidden) {
+    .ag-row.lts-grid-row-located {
+      &::after {
+        border-left-width: 0;
+      }
+    }
+  }
+
+  .ag-header-cell-resize::after {
+    height: var(--ag-header-column-resize-handle-height) !important;
+    top: calc(50% - var(--ag-header-column-resize-handle-height) * 0.5) !important;
+  }
+
+  .lts-ag-header-cell-required-icon {
+    margin-left: 4px;
+    color: var(--lts-grid-error-tooltip-backgroud-color);
+  }
+
+  .lts-ag-row-checkbox-force-hide {
+    .ag-cell-wrapper {
+      .ag-checkbox-input-wrapper.ag-disabled {
+        &:not(.ag-checked) {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .lts-ag-cell-value {
+    width: 100%;
+    height: 100%;
+    padding-right: var(--lts-cell-horizontal-padding);
+    padding-left: var(--lts-cell-horizontal-padding);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    .lts-cell-renderer-scroll-box {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      height: 100%;
+    }
+
+    &.lts-ag-cell-value-wrap {
+      //  cell render单元格自定换行处理
+      .lts-cell-renderer-scroll-box {
+        overflow-y: auto !important;
+        white-space: wrap;
+        word-wrap: break-word;
+        word-break: break-all;
+      }
+    }
+
+    &.lts-ag-cell-value-error {
+      border: 1px solid var(--lts-grid-error-border-color);
+    }
+  }
+
+  .ag-cell-value,
+  .ag-cell {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .lts-ag-cell-value-editable {
+    background-color: var(--lts-grid-cell-editable-backgroud-color) !important;
+  }
+
+  .ag-cell-wrapper {
+    .ag-cell-value {
+      .lts-ag-cell-value {
+        padding-right: 0;
+        padding-left: 0;
+      }
+    }
+  }
+
+  .ag-cell {
+    &.lts-ag-cell-checkbox-hidden {
+      .ag-checkbox-input-wrapper {
+        visibility: hidden !important;
+      }
+    }
+
+    &.lts-ag-cell-checkbox-disabled {
+      .ag-checkbox-input-wrapper {
+        visibility: visible !important;
+      }
+    }
+
+    &.lts-ag-cell-with-checkbox {
+      padding-right: var(--lts-cell-horizontal-padding);
+      padding-left: var(--lts-cell-horizontal-padding);
+    }
+  }
+
+  .lts-ag-header-cell-text-before,
+  .lts-ag-header-cell-text-after {
+    display: inline-block;
+  }
+
+  // 滚动条样式
+  .ag-body-vertical-scroll-viewport,
+  .ag-body-horizontal-scroll-viewport {
+    &::-webkit-scrollbar-thumb {
+      background-color: @N5-Black;
+      border-radius: 10px;
+
+      &:hover {
+        background-color: @N6-Black;
+      }
+
+      &:active {
+        background-color: @N7-Black;
+      }
+    }
+  }
+}

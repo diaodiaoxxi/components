@@ -77,9 +77,15 @@ const dateDemos = importViews(
   true
 )
 
+const agGridDemos = importViews(
+  require.context('../AgGridDemos/src', true, /\.vue$/, 'lazy'),
+  '',
+  true
+)
+
 const selectTreeDemos = importViews(
   require.context('../SelectTreeDemos/src', true, /\.vue$/, 'lazy'),
   '',
   true
 )
-export { views as default, views, selectDemos, tableDemos, demos, treeTableDemos, treeDemos, selectTreeDemos, dateDemos }
+export { views as default, views, selectDemos, tableDemos, demos, treeTableDemos, treeDemos, selectTreeDemos, dateDemos, agGridDemos }
