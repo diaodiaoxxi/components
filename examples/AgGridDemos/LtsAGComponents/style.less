@@ -1,0 +1,17 @@
+// 改造说明：原 pms 的 #pms 根选择器改为通用类，避免依赖特定页面容器
+// demo 中在页面根元素或 body 上挂 .lts-ag-components 即可生效
+.lts-ag-components {
+  // 上传文件控件
+  .lts-uploader-cell-render {
+    .lts-upload-list {
+      max-height: 34px;
+      line-height: 18px;
+      .lts-upload-item {
+        padding: 0;
+      }
+      .lts-upload-item-name {
+        flex-basis: 18px !important;
+      }
+    }
+  }
+}

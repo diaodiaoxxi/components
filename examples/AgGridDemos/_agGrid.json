@@ -13,5 +13,10 @@
     "name": "pagination",
     "file": "pagination.vue",
     "description": "【 自定义分页（pagination / ltsExtends.paginationParams） 】"
+  },
+  {
+    "name": "cells",
+    "file": "cells.vue",
+    "description": "【 LtsAGComponents 高频单元格组件集成（工号/多工号/双输入/文本/附件/图片/表头渲染 + DatePickerNA） 】"
   }
 ]

@@ -224,5 +224,35 @@ export default {
         requestInitError: '请求菜单失败，菜单初始化失败！',
       }
     }
-  }
+  },
+  // ===== LtsAGComponents 组件所需文案（与 pms src/lang/cn 保持一致，插值格式适配 vue-i18n） =====
+  form: {
+    placeholder: {
+      input: '请输入',
+      inputMaxLength: '请输入不超过{value}字符',
+    },
+    rules: {
+      required: '内容不能为空',
+      characters: '字符不合法',
+    },
+    uploadAnnex: '上传附件',
+    uploadFile: '上传文件',
+    uploadFileTip: '上传操作会自动过滤正在上传中和上传失败的文件',
+    uploadFailed: '上传失败',
+    uploadMaxSizeTips: '文件大小不能超过{size}',
+    uploadMaxCountTips: '已达上传数量上限',
+    uploadMaxCount: '文件个数不能超过{value}',
+    uploadAccept: '支持的文件格式: {type}',
+  },
+  common: {
+    cancel: '取消',
+    confirm: '确定',
+    upload: '上传',
+    closed: '已离职',
+    image: {
+      zoomOut: '缩小',
+      zoomIn: '放大',
+      rotate: '旋转',
+    },
+  },
 }

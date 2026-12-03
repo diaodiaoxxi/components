@@ -216,5 +216,35 @@ export default {
         requestInitError: 'Failed to request menu, menu initialization failed!'
       }
     }
-  }
+  },
+  // ===== Keys for LtsAGComponents (aligned with pms src/lang/en) =====
+  form: {
+    placeholder: {
+      input: 'Please Input',
+      inputMaxLength: 'Please Input not exceed {value} characters',
+    },
+    rules: {
+      required: 'The content is required',
+      characters: 'Illegal characters',
+    },
+    uploadAnnex: 'Upload Annex',
+    uploadFile: 'Upload File',
+    uploadFileTip: 'The upload operation will automatically filter the files being uploaded and the files that failed to upload',
+    uploadFailed: 'Upload Failed',
+    uploadMaxSizeTips: 'File size cannot exceed {size}',
+    uploadMaxCountTips: 'Upload limit reached',
+    uploadMaxCount: 'File limit cannot exceed {value}',
+    uploadAccept: 'Supported file formats: {type}',
+  },
+  common: {
+    cancel: 'Cancel',
+    confirm: 'OK',
+    upload: 'Upload',
+    closed: 'Resigned',
+    image: {
+      zoomOut: 'Zoom Out',
+      zoomIn: 'Zoom In',
+      rotate: 'Rotate',
+    },
+  },
 }
