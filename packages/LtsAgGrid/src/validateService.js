@@ -83,9 +83,14 @@ export class ValidateService extends BaseService {
       if (!this._filterRule(rule, trigger)) {
         return
       }
-      const result = { ...rule }
-      if (_.isFunction(rule.validator)) {
-        result.validator = (...args) => rule.validator(...args, Object.freeze(validateParams))
+      // 兼容 async-validator 的函数式规则（rule 直接是 validator 函数）：
+      // { ...fn } 展开函数会得到空对象，导致 validator 丢失，
+      // async-validator 随即回退到默认 type='string' 的类型校验，
+      // 数组值会被误判报错 "xxx is not a string"（pms 原版缺陷，此处修复）
+      const originRule = _.isFunction(rule) ? { validator: rule } : rule
+      const result = { ...originRule }
+      if (_.isFunction(originRule.validator)) {
+        result.validator = (...args) => originRule.validator(...args, Object.freeze(validateParams))
       }
       proxyedRules.push(result)
     })

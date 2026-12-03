@@ -23,6 +23,8 @@ function genImage (prompt) {
 const EXTERIOR_IMG = genImage('silver modern electric car exterior design render, studio lighting')
 const COCKPIT_IMG = genImage('minimalist smart cockpit interior design, dark theme')
 const WIREFRAME_IMG = genImage('car side view engineering wireframe sketch, blueprint style')
+// isString 模式用图：单元格值为单个图片 URL 字符串
+const SINGLE_IMG = genImage('compact suv marketing poster, blue sky background')
 
 // 集成表格的示例数据
 export const CELLS_ROW_DATA = [
@@ -65,8 +67,35 @@ export const CELLS_ROW_DATA = [
     startDate: '2026-03-01',
     endDate: '2026-09-30',
     dateRange: ['2026-03-01', '2026-09-30'],
+    // size 5MB 超过 maxSize(2MB) → 全表校验时 maxSize 规则报错
     attachments: [{ fileName: '调校记录.zip', fileUrl: 'https://example.com/demo/tiaojiao.zip', key: 'https://example.com/demo/tiaojiao.zip', size: 5242880 }],
     images: [],
+  },
+  {
+    name: '渠道运营项目',
+    owner: 'G0003', // 有效工号（另一员工）
+    participants: 'G0002,G0004',
+    remark: '重点区域推广',
+    startDate: '2026-05-10',
+    endDate: '2026-05-10',
+    // diff 模式：起止相同 → 双输入框渲染只显示一个值
+    dateRange: ['2026-05-10', '2026-05-10'],
+    attachments: [],
+    // LtsImageCellRender 的 isString 模式：单元格值为图片 URL 字符串
+    images: SINGLE_IMG,
+  },
+  {
+    name: '海外工厂项目',
+    owner: 'G0004',
+    participants: '',
+    remark: '',
+    // 起始日期缺失 → 全表校验时 twoInputReruired 必填规则报错
+    startDate: '',
+    endDate: '2026-12-31',
+    dateRange: ['', '2026-12-31'],
+    attachments: [],
+    // LtsImageCellRender 的 isObject 模式：单元格值为单个 { fileUrl, fileName } 对象
+    images: { fileUrl: WIREFRAME_IMG, fileName: '工厂布局图' },
   },
 ]
 
@@ -132,7 +161,9 @@ export const CELLS_COLUMN_DEFS = [
     cellRenderer: 'LtsTwoInputCellRender',
     cellEditor: 'LtsTwoInputEditorRender',
     // 单元格值（数组）自动同步到 startDate / endDate 两个字段
-    ltsTwoInputParams: { field: ['startDate', 'endDate'] },
+    // separatorSlot：自定义分隔符（支持字符串或返回 vnode 的函数），不配置时默认显示箭头图标
+    // diff：起止日期相同时只显示一个值
+    ltsTwoInputParams: { field: ['startDate', 'endDate'], separatorSlot: '~', diff: true },
     ltsExtends: { rules: [{ validator: twoInputReruired }] },
   },
   {
